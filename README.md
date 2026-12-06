@@ -1,8 +1,8 @@
 # Token Radar
 
-![Token Radar](https://make.fun/badge/token-radar-01.svg)
-![Rank](https://make.fun/badge/token-radar-01/fffffkot-alt/token-radar-01-entry/rank.svg)
-![Reward](https://make.fun/badge/token-radar-01/fffffkot-alt/token-radar-01-entry/reward.svg)
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/fffffkot-alt/token-radar-01-entry/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/fffffkot-alt/token-radar-01-entry/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
 A token launch radar: every protocol that records no token, ranked by what a
 token would be worth if it issued one today — priced off the tokens of similar
