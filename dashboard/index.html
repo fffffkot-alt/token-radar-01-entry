@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Token launch radar &middot; snapshot <span id="asof">—</span></p>
+    <h1>Token Radar</h1>
+    <p class="lede">Every protocol that records no token, ranked by what a token would be
+    worth if it issued one today — priced off the tokens of similar protocols
+    that already trade. Click any row for its model and its farm plan.</p>
+    <dl class="stats">
+      <div><dt>Watchlist</dt><dd id="stat-watch">—</dd></div>
+      <div><dt>Board rows</dt><dd id="stat-board">—</dd></div>
+      <div><dt>Early finds</dt><dd id="stat-early">—</dd></div>
+      <div><dt>Already trades</dt><dd id="stat-live">—</dd></div>
+    </dl>
+    <nav class="tabs" aria-label="Views">
+      <button id="tab-board" class="tab on" type="button">Board</button>
+      <button id="tab-live" class="tab" type="button">Already trades</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-board" aria-label="Ranked board">
+    <form id="controls" class="controls" action="#" onsubmit="return false">
+      <label>Search <input id="q" type="search" placeholder="name or slug" autocomplete="off"></label>
+      <label>Category <select id="cat"><option value="">All categories</option></select></label>
+      <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+      <label class="check"><input id="watchonly" type="checkbox"> Watchlist only</label>
+      <label>Sort <select id="sort">
+        <option value="rank">Rank (implied value)</option>
+        <option value="tvl">TVL, high to low</option>
+        <option value="growth">7-day growth, high to low</option>
+        <option value="age">Longest no-token run</option>
+        <option value="name">Name A–Z</option>
+      </select></label>
+    </form>
+    <p id="count" class="count" aria-live="polite"></p>
+    <div class="tablewrap">
+      <table id="board">
+        <thead><tr>
+          <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Implied value</th><th class="num">Comp. ratio</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="hint">Rows are protocols that record no token. “Comp. ratio” is the
+    shrunk median market-cap / TVL of live-token protocols in the same category.</p>
+  </section>
+
+  <section id="view-live" aria-label="Protocols whose token already trades" hidden>
+    <p class="lede">These protocols already trade, so the market — not this model —
+    sets their value. They are shown apart and never ranked on the board.</p>
+    <div class="tablewrap">
+      <table id="livetab">
+        <thead><tr>
+          <th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">Market cap</th><th class="num">7d</th>
+        </tr></thead>
+        <tbody id="liverows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="detail" class="detail" aria-label="Protocol detail" hidden>
+    <button id="detail-close" class="close" type="button">← Back to the board</button>
+    <h2 id="d-name">—</h2>
+    <p id="d-meta" class="meta">—</p>
+    <div class="dgrid">
+      <div>
+        <h3>Why this value</h3>
+        <dl id="d-model" class="model"></dl>
+        <p id="d-note" class="note"></p>
+      </div>
+      <div>
+        <h3>Farm plan</h3>
+        <ol id="d-steps" class="steps"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="method" aria-label="How the radar works">
+    <h2>How the radar works</h2>
+    <p><strong>Implied value</strong> = TVL × comparable ratio × growth × seasoning × breadth.
+    The comparable ratio is the median market-cap / TVL of live-token protocols in the
+    same category, shrunk toward the market-wide median (shrinkage k = 10) and capped
+    to 0.02–0.50, so a category with one live protocol cannot set the price alone.
+    Growth is the 7-day TVL change, clamped to −50…+100% and weighted 0.40. Seasoning
+    rises with how long the protocol has run with no token, 0.75 for a new listing to
+    1.00 after three years. Breadth adds 4% per extra chain, up to ten.</p>
+    <p><strong>Coverage.</strong> The board carries the snapshot's whole 40-protocol
+    watchlist — protocols at or above $50M TVL that record no token — plus every other
+    rankable pre-token protocol below the floor. Exchanges, bridges, staking wrappers
+    and versioned pools are left out: they are products of tokens that already trade,
+    not launches to find. A protocol is always said to <em>record no token</em>, never
+    to have none: the snapshot is a record, not proof.</p>
+    <p><strong>Reading it.</strong> Implied value is this entry's own claim about what a
+    token would be worth at the snapshot's figures — not a prediction that a token
+    comes, or when. Farm plans state what each step costs and how long it takes;
+    never pay to claim anything, and check a protocol's own points page from the link
+    its app publishes.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Token Radar · model <span id="modelver">—</span> · data: DefiLlama snapshot, sealed at the competition's input · no network, no tracking.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
